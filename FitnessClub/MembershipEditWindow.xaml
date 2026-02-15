@@ -1,0 +1,55 @@
+﻿<Window x:Class="FitnessClub.MembershipEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование абонемента" Height="450" Width="400"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Клиент" Foreground="{StaticResource PrimaryBrush}" Margin="0,5"/>
+        <ComboBox x:Name="ClientComboBox" Grid.Row="1" 
+                  DisplayMemberPath="FullName" 
+                  SelectedValuePath="Id"
+                  Margin="0,0,0,10" Height="30"
+                  BorderBrush="{StaticResource PrimaryLightBrush}" BorderThickness="1"/>
+
+        <TextBlock Grid.Row="2" Text="Тип абонемента" Foreground="{StaticResource PrimaryBrush}" Margin="0,5"/>
+        <ComboBox x:Name="MembershipTypeComboBox" Grid.Row="3" 
+                  DisplayMemberPath="Name" 
+                  SelectedValuePath="Id"
+                  Margin="0,0,0,10" Height="30"
+                  BorderBrush="{StaticResource PrimaryLightBrush}" BorderThickness="1"/>
+
+        <TextBlock Grid.Row="4" Text="Дата начала" Foreground="{StaticResource PrimaryBrush}" Margin="0,5"/>
+        <DatePicker x:Name="StartDatePicker" Grid.Row="5" Margin="0,0,0,10" Height="30"
+                    BorderBrush="{StaticResource PrimaryLightBrush}" BorderThickness="1"/>
+
+        <TextBlock Grid.Row="6" Text="Дата окончания" Foreground="{StaticResource PrimaryBrush}" Margin="0,5"/>
+        <DatePicker x:Name="EndDatePicker" Grid.Row="7" Margin="0,0,0,10" Height="30"
+                    BorderBrush="{StaticResource PrimaryLightBrush}" BorderThickness="1"/>
+
+        <TextBlock Grid.Row="8" Text="Цена" Foreground="{StaticResource PrimaryBrush}" Margin="0,5"/>
+        <TextBox x:Name="PriceBox" Grid.Row="9" Margin="0,0,0,20" Height="30"
+                 BorderBrush="{StaticResource PrimaryLightBrush}" BorderThickness="1"/>
+
+        <StackPanel Grid.Row="10" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Style="{StaticResource PrimaryButton}" Click="SaveButton_Click"/>
+            <Button Content="Отмена" Style="{StaticResource PrimaryButton}" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
